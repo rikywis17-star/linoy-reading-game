@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המשחק של לינוי</title>
+<style>
+body{font-family:Arial;background:#ffe6f4;text-align:center;padding:20px}
+.card{background:white;border-radius:25px;padding:20px;max-width:500px;margin:auto}
+button{display:block;width:90%;margin:12px auto;padding:15px;font-size:22px;border:0;border-radius:18px;background:#ff69b4;color:white}
+h1{color:#b00078}.word{font-size:30px;font-weight:bold;color:#7b2cbf}
+.score{font-size:24px;background:#fff3b0;border-radius:20px;padding:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🌸 מסע הקריאה של לינוי שניידר 🌸</h1>
+<p class="score" id="score">ניקוד: 0</p>
+<h2 id="title">שלב 1</h2>
+<p class="word" id="question"></p>
+<div id="answers"></div>
+</div>
+
+<script>
+let score = 0;
+let step = 0;
+
+const questions = [
+  {q:"מי האח הגדול של לינוי?", a:["איתן","נילי","סרגי"], correct:0, points:10},
+  {q:"איפה לינוי גרה?", a:["ברקן","חיפה","אילת"], correct:0, points:10},
+  {q:"מה לינוי אוהבת לעשות?", a:["לרקוד","לצייר","לשחק עם חברות"], correct:0, points:10},
+  {q:"מי האחות הקטנה של לינוי?", a:["נילי","ליז","איתן"], correct:0, points:10},
+  {q:"קראי את המילה: ציור", a:["קראתי!","לא יודעת","דלג"], correct:0, points:10},
+  {q:"השלימי: לינוי אוהבת ל_ייר", a:["צ","ר","ש"], correct:0, points:10},
+  {q:"השלימי: אמא של לינוי היא _יז", a:["ל","נ","מ"], correct:0, points:10},
+  {q:"השלימי: אבא של לינוי הוא סר_י", a:["ג","ב","ד"], correct:0, points:10},
+  {q:"קראי את המשפט: לינוי גרה בברקן.", a:["קראתי נכון","נסי שוב","דלג"], correct:0, points:10},
+  {q:"קראי את המשפט: נילי בגן.", a:["קראתי נכון","לא עכשיו","דלג"], correct:0, points:10}
+];
+
+function showQuestion(){
+  document.getElementById("score").innerText = "ניקוד: " + score;
+
+  if(step >= questions.length){
+    let msg = score >= 80 ? "🏆 אלופת הקריאה!" : "כל הכבוד! נמשיך להתאמן יחד 😊";
+    document.getElementById("title").innerText = "סיימת!";
+    document.getElementById("question").innerText = msg + " הציון שלך: " + score;
+    document.getElementById("answers").innerHTML =
+      '<button onclick="restart()">לשחק שוב</button>';
+    return;
+  }
+
+  let item = questions[step];
+  document.getElementById("title").innerText = "שלב " + (step + 1);
+  document.getElementById("question").innerText = item.q;
+
+  let html = "";
+  for(let i=0; i<item.a.length; i++){
+    html += '<button onclick="checkAnswer(' + i + ')">' + item.a[i] + '</button>';
+  }
+  document.getElementById("answers").innerHTML = html;
+}
+
+function checkAnswer(i){
+  if(i === questions[step].correct){
+    score += questions[step].points;
+    alert("נכון מאוד! קיבלת 10 נקודות ⭐");
+    step++;
+    showQuestion();
+  } else {
+    alert("כמעט! נסי שוב 😊");
+  }
+}
+
+function restart(){
+  score = 0;
+  step = 0;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
